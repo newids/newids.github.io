@@ -13,13 +13,13 @@ Deploy = push to `master`, then check https://newids.github.io/ after GitHub Pag
 ## Files
 
 - `index.html` — the landing page, a hand-written index of the account's public repos grouped into sections
-  (최근 작업 · 교본 · Codyssey 미션 · 도구 · 기획 · 실험 · 아카이브). Static HTML + CSS, no JS,
+  (최근 작업 · 교본 · Codyssey 미션 · 도구; planning, experiment and archive repos are deliberately left out). Static HTML + CSS, no JS,
   no build; entries are numbered sequentially in document order, so renumber after inserting one. Content is
   in Korean. When repos change, re-check the account's public repos (private ones must stay off the page) and
   update the entries, the per-section counts (hero stat tiles, the 목차 rail, each section head), the lede and
   meta totals, and the "갱신" date (hero eyebrow and footer) together. Colors are oklch role tokens on `:root`,
   each written once as `light-dark(light, dark)`; `color-scheme` picks the side and `data-theme` overrides it.
-  Category colors derive from a per-element `--h` hue (150 · 255 · 70 · 310 were measured). Every
+  Category colors derive from a per-element `--h` hue (150 · 195 · 255 · 310 were measured; no red or orange hues, by request). Every
   text/background pair was measured (WCAG + APCA) before shipping, so re-measure if you change a token or add
   a hue. Do not mark cards or callouts with a one-sided colored stripe (border-left/top, inset shadow,
   pseudo-element); use a full 1px border, a background tint, or a badge instead.

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>JS Choi의 저장소 색인</title>
-<meta name="description" content="JS Choi(newids)의 GitHub 공개 저장소 53개 중 38개를 7개 분류로 정리한 색인.">
+<meta name="description" content="JS Choi(newids)의 GitHub 공개 저장소 53개 중 29개를 4개 분류로 정리한 색인.">
 <meta property="og:title" content="JS Choi의 저장소 색인">
-<meta property="og:description" content="최근 작업 2건, 교본·교안 4건, Codyssey 미션 16건, 도구 7개, 기획·피치 3건, 실험 4건, 아카이브 2건.">
+<meta property="og:description" content="최근 작업 2건, 교본·교안 4건, Codyssey 미션 16건, 도구 7개.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://newids.github.io/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%279%27 fill=%27%231a1c20%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27system-ui,sans-serif%27 font-weight=%27800%27 font-size=%2720%27 text-anchor=%27middle%27 fill=%27%23ff8a66%27%3EN%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%279%27 fill=%27%231a1c20%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-family=%27system-ui,sans-serif%27 font-weight=%27800%27 font-size=%2720%27 text-anchor=%27middle%27 fill=%27%238fb4ff%27%3EN%3C/text%3E%3C/svg%3E">
 <script src="theme.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -17,21 +17,21 @@
    어느 쪽을 쓸지는 color-scheme 이 정하고, theme.js 가 data-theme 으로 덮어쓴다. */
 :root {
   color-scheme: light dark;
-  --bg: light-dark(oklch(98.5% 0.003 80), oklch(15% 0.005 260));
+  --bg: light-dark(oklch(98.5% 0.003 250), oklch(15% 0.005 260));
   --surface: light-dark(oklch(100% 0 0), oklch(19% 0.006 260));
-  --tint: light-dark(oklch(96% 0.005 80), oklch(23% 0.008 260));
-  --ink: light-dark(oklch(20% 0.01 260), oklch(95% 0.005 80));
-  --ink-soft: light-dark(oklch(40% 0.012 260), oklch(82% 0.008 80));
-  --ink-mute: light-dark(oklch(48% 0.012 260), oklch(76% 0.01 80));
-  --line: light-dark(oklch(90% 0.005 80), oklch(29% 0.008 260));
-  --line-strong: light-dark(oklch(78% 0.008 80), oklch(42% 0.01 260));
-  --accent: light-dark(oklch(53% 0.2 30), oklch(76% 0.15 40));
-  --accent-ink: light-dark(oklch(99% 0.005 30), oklch(16% 0.02 30));
-  --accent-wash: light-dark(oklch(95% 0.03 35), oklch(26% 0.05 35));
+  --tint: light-dark(oklch(96% 0.006 250), oklch(23% 0.008 260));
+  --ink: light-dark(oklch(20% 0.01 260), oklch(95% 0.005 250));
+  --ink-soft: light-dark(oklch(40% 0.012 260), oklch(82% 0.008 250));
+  --ink-mute: light-dark(oklch(48% 0.012 260), oklch(76% 0.01 250));
+  --line: light-dark(oklch(90% 0.006 250), oklch(29% 0.008 260));
+  --line-strong: light-dark(oklch(78% 0.01 250), oklch(42% 0.01 260));
+  --accent: light-dark(oklch(48% 0.2 262), oklch(78% 0.12 255));
+  --accent-ink: light-dark(oklch(99% 0.005 262), oklch(16% 0.03 262));
+  --accent-wash: light-dark(oklch(94% 0.035 262), oklch(28% 0.06 262));
   --code-bg: light-dark(oklch(22% 0.012 260), oklch(11% 0.005 260));
-  --code-ink: light-dark(oklch(95% 0.005 80), oklch(92% 0.005 80));
-  /* 분류 색: --h(색상각)만 바꿔 쓴다. 150 · 255 · 70 · 310 네 값을 측정했다. */
-  --h: 30;
+  --code-ink: light-dark(oklch(95% 0.005 250), oklch(92% 0.005 250));
+  /* 분류 색: --h(색상각)만 바꿔 쓴다. 150 · 195 · 255 · 310 네 값을 측정했다. */
+  --h: 262;
   --font-body: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   --measure: 76rem;
@@ -113,7 +113,7 @@ body::before {
   content: ""; position: absolute; z-index: -1; inset: 0 0 auto 0; height: 38rem; pointer-events: none;
   background:
     radial-gradient(42rem 22rem at 12% 0%, color-mix(in oklch, var(--accent) 16%, transparent), transparent 70%),
-    radial-gradient(36rem 20rem at 88% 8%, color-mix(in oklch, oklch(70% 0.14 255) 14%, transparent), transparent 70%);
+    radial-gradient(36rem 20rem at 88% 8%, color-mix(in oklch, oklch(72% 0.13 175) 16%, transparent), transparent 70%);
 }
 .eyebrow {
   display: inline-flex; align-items: center; gap: 0.5rem; margin: 0;
@@ -284,7 +284,6 @@ span.tag { background: var(--tint); border-color: transparent; }
 .tag.live:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .tag.src { text-decoration: none; border-color: var(--line-strong); transition: border-color 150ms var(--ease-out), color 150ms var(--ease-out); }
 .tag.src:hover { border-color: var(--ink); color: var(--ink); }
-.entry--archive h3, .entry--archive p { color: var(--ink-mute); }
 
 /* ---------- 바닥글 ---------- */
 .footer {
@@ -317,12 +316,12 @@ span.tag { background: var(--tint); border-color: transparent; }
 <header class="page hero" aria-label="소개">
   <p class="eyebrow reveal"><span class="eyebrow__dot" aria-hidden="true"></span>2026년 12월 9일 갱신</p>
   <h1 class="hero__title reveal">JS Choi의 저장소 <em>색인</em></h1>
-  <p class="hero__lede reveal">GitHub 공개 저장소 53개 중 38개를 7개 분류로 정리했습니다. 각 항목은 배포 페이지와 소스 저장소 링크를 포함합니다.</p>
+  <p class="hero__lede reveal">GitHub 공개 저장소 53개 중 29개를 4개 분류로 정리했습니다. 각 항목은 배포 페이지와 소스 저장소 링크를 포함합니다.</p>
   <ul class="stats reveal">
     <li><a class="stat" href="#featured"><span class="stat__v"><span class="num">2</span>건</span><span class="stat__k">최근 작업</span></a></li>
     <li><a class="stat" href="#books"><span class="stat__v"><span class="num">4</span>건</span><span class="stat__k">교본 · 교안</span></a></li>
     <li><a class="stat" href="#codyssey"><span class="stat__v"><span class="num">16</span>건</span><span class="stat__k">Codyssey 미션</span></a></li>
-    <li><a class="stat" href="#tools"><span class="stat__v"><span class="num">16</span>건</span><span class="stat__k">도구 · 기획 · 실험 · 아카이브</span></a></li>
+    <li><a class="stat" href="#tools"><span class="stat__v"><span class="num">7</span>건</span><span class="stat__k">도구</span></a></li>
   </ul>
   <div class="callouts reveal">
     <aside class="callout" aria-labelledby="callout-label">
@@ -346,9 +345,6 @@ span.tag { background: var(--tint); border-color: transparent; }
       <li><a href="#books">교본 · 교안<span class="c">4</span></a></li>
       <li><a href="#codyssey">Codyssey 미션<span class="c">16</span></a></li>
       <li><a href="#tools">도구<span class="c">7</span></a></li>
-      <li><a href="#pitch">기획 · 피치<span class="c">3</span></a></li>
-      <li><a href="#lab">실험<span class="c">4</span></a></li>
-      <li><a href="#archive">아카이브<span class="c">2</span></a></li>
     </ol>
   </nav>
 
@@ -410,7 +406,7 @@ span.tag { background: var(--tint); border-color: transparent; }
             <span class="go">읽기</span>
           </div>
         </li>
-        <li class="book" style="--h: 70">
+        <li class="book" style="--h: 195">
           <div class="book__cover">
             <div class="kicker"><span class="no">05</span><span>Python · 입문</span></div>
             <h3><a href="https://newids.github.io/python4e1/">미션 파이썬</a></h3>
@@ -588,93 +584,12 @@ span.tag { background: var(--tint); border-color: transparent; }
         </li>
       </ol>
     </section>
-
-    <section id="pitch" aria-labelledby="h-pitch">
-      <div class="section-head">
-        <div class="section-head__row"><h2 id="h-pitch">기획 · 피치</h2><span class="count">3건</span></div>
-        <p>앱 기획서, 사업계획서, 발표 자료.</p>
-      </div>
-      <ol class="entries">
-        <li class="entry">
-          <span class="n">30</span>
-          <h3><a href="https://github.com/newids/copy-to-calendar">AI Copy To Calendar</a><span class="repo">copy-to-calendar</span></h3>
-          <p>메시지로 받은 일정 문구를 붙여 넣으면 LLM이 날짜·시간·장소·참석자를 추출해 Google Calendar나 Apple Calendar에 등록하는 앱의 기획. macOS·Windows·iOS·Android가 대상이고, 저장소에는 기획서와 작업 계획 문서가 있습니다.</p>
-          <span class="tags"><span class="tag">기획서</span><a class="tag src" href="https://github.com/newids/copy-to-calendar/blob/main/docs/PRD.md">기획서 읽기</a><a class="tag src" href="https://github.com/newids/copy-to-calendar">저장소</a></span>
-        </li>
-        <li class="entry">
-          <span class="n">31</span>
-          <h3><a href="https://github.com/newids/qrid-pitch">QRID</a><span class="repo">qrid-pitch</span></h3>
-          <p>QR 한 번 스캔으로 연락처를 동시에 교환하는 서비스. 사업계획서, 린 캔버스, 피치덱, MVP 현황.</p>
-          <span class="tags"><span class="tag">피치덱</span><a class="tag live" href="https://newids.github.io/qrid-pitch/">열기</a><a class="tag src" href="https://github.com/newids/qrid-pitch">저장소</a></span>
-        </li>
-        <li class="entry">
-          <span class="n">32</span>
-          <h3><a href="https://github.com/newids/fodyssey">금융백신 FinVaccine</a><span class="repo">fodyssey</span></h3>
-          <p>팀 Fodyssey의 공모전 아이디어 사이트.</p>
-          <span class="tags"><span class="tag">공모전</span><a class="tag live" href="https://newids.github.io/fodyssey/">열기</a><a class="tag src" href="https://github.com/newids/fodyssey">저장소</a></span>
-        </li>
-      </ol>
-    </section>
-
-    <section id="lab" aria-labelledby="h-lab">
-      <div class="section-head">
-        <div class="section-head__row"><h2 id="h-lab">실험</h2><span class="count">4건</span></div>
-        <p>완성보다 시도에 가까운 프로젝트. 코드는 볼 수 있지만 배포는 없습니다.</p>
-      </div>
-      <ol class="entries">
-        <li class="entry">
-          <span class="n">33</span>
-          <h3><a href="https://github.com/newids/media-organizer">MediaOrganizer</a><span class="repo">media-organizer</span></h3>
-          <p>Rust와 Dioxus로 만든 VS Code 스타일 분할 패널의 크로스플랫폼 미디어·파일 관리 앱.</p>
-          <span class="tags"><span class="tag">Rust · Dioxus</span><a class="tag src" href="https://github.com/newids/media-organizer">저장소</a></span>
-        </li>
-        <li class="entry">
-          <span class="n">34</span>
-          <h3><a href="https://github.com/newids/ai-scape">AI-Scape</a><span class="repo">ai-scape</span></h3>
-          <p>질문을 한 번 입력하면 ChatGPT·Claude·Gemini 답변을 나란히 보여주는 브라우저 확장 시작 페이지.</p>
-          <span class="tags"><span class="tag">Next.js</span><a class="tag src" href="https://github.com/newids/ai-scape">저장소</a></span>
-        </li>
-        <li class="entry">
-          <span class="n">35</span>
-          <h3><a href="https://github.com/newids/vibe-coding-note">Vibe Coding Notes</a><span class="repo">vibe-coding-note</span></h3>
-          <p>코딩 도구 사용 경험을 기록하는 노트 앱. React + Express + PostgreSQL 풀스택.</p>
-          <span class="tags"><span class="tag">React · Express</span><a class="tag src" href="https://github.com/newids/vibe-coding-note">저장소</a></span>
-        </li>
-        <li class="entry">
-          <span class="n">36</span>
-          <h3><a href="https://github.com/newids/italy_trip">이탈리아 9일 여행 일정</a><span class="repo">italy_trip</span></h3>
-          <p>한국어·영어·이탈리아어를 지원하는 여행 일정 사이트.</p>
-          <span class="tags"><span class="tag">Next.js</span><a class="tag src" href="https://github.com/newids/italy_trip">저장소</a></span>
-        </li>
-      </ol>
-    </section>
-
-    <section id="archive" aria-labelledby="h-archive">
-      <div class="section-head">
-        <div class="section-head__row"><h2 id="h-archive">아카이브, 2017–2019</h2><span class="count">2건</span></div>
-        <p>블록체인 학습 시기의 기록. 지금은 손대지 않지만 지우지도 않았습니다.</p>
-      </div>
-      <ol class="entries">
-        <li class="entry entry--archive">
-          <span class="n">37</span>
-          <h3><a href="https://github.com/newids/simchain">simchain</a><span class="repo">simchain · simchain-api</span></h3>
-          <p>Angular로 만든 블록체인 시뮬레이터와 그 API 서버. 이 계정에서 유일하게 별과 포크를 받은 저장소.</p>
-          <span class="tags"><span class="tag">Angular · Node</span><a class="tag src" href="https://github.com/newids/simchain">저장소</a><a class="tag src" href="https://github.com/newids/simchain-api">API</a></span>
-        </li>
-        <li class="entry entry--archive">
-          <span class="n">38</span>
-          <h3><a href="https://github.com/newids/helloblockchain.github.io">helloblockchain</a><span class="repo">helloblockchain.github.io</span></h3>
-          <p>블록체인 스터디 페이지.</p>
-          <span class="tags"><a class="tag src" href="https://github.com/newids/helloblockchain.github.io">저장소</a></span>
-        </li>
-      </ol>
-    </section>
   </main>
 </div>
 
 <footer class="page footer">
   <p><span class="sig">JS Choi</span> · <a href="https://github.com/newids">github.com/newids</a></p>
-  <p>포크와 빈 저장소는 뺐습니다. 이 페이지의 소스도 <a href="https://github.com/newids/newids.github.io">저장소</a>에 있습니다. <span class="date">2026년 12월 9일 갱신</span></p>
+  <p>교본, Codyssey 미션, 도구만 실었습니다. 이 페이지의 소스도 <a href="https://github.com/newids/newids.github.io">저장소</a>에 있습니다. <span class="date">2026년 12월 9일 갱신</span></p>
 </footer>
 </body>
 </html>
