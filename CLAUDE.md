@@ -12,16 +12,20 @@ Deploy = push to `master`, then check https://newids.github.io/ after GitHub Pag
 
 ## Files
 
-- `index.html` — the landing page, a hand-written index of the account's public repos grouped into numbered
-  sections (최근 작업 · e-book · Codyssey 미션 · 도구 · 기획 · 실험 · 아카이브). Static HTML + CSS, no JS,
+- `index.html` — the landing page, a hand-written index of the account's public repos grouped into sections
+  (최근 작업 · 교본 · Codyssey 미션 · 도구; planning, experiment and archive repos are deliberately left out). Static HTML + CSS, no JS,
   no build; entries are numbered sequentially in document order, so renumber after inserting one. Content is
-  in Korean. When repos change, re-check with `gh repo list newids --visibility public` and update the entries,
-  the masthead counts, and the "갱신" date (in the footer) together. Colors are oklch role tokens on `:root`;
-  dark mode is `prefers-color-scheme` plus a `data-theme` override. Both blocks must stay in sync, and every
-  text/background pair was measured (WCAG + APCA) before shipping, so re-measure if you change a token.
-  The masthead has two stacked `.callout` boxes: the `mac` one-liner and the BTS Key DMG download. The BTS Key
+  in Korean. When repos change, re-check the account's public repos (private ones must stay off the page) and
+  update the entries, the per-section counts (hero stat tiles, the 목차 rail, each section head), the lede and
+  meta totals, and the "갱신" date (hero eyebrow and footer) together. Colors are oklch role tokens on `:root`,
+  each written once as `light-dark(light, dark)`; `color-scheme` picks the side and `data-theme` overrides it.
+  Category colors derive from a per-element `--h` hue (150 · 195 · 255 · 310 were measured; no red or orange hues, by request). Every
+  text/background pair was measured (WCAG + APCA) before shipping, so re-measure if you change a token or add
+  a hue. Do not mark cards or callouts with a one-sided colored stripe (border-left/top, inset shadow,
+  pseudo-element); use a full 1px border, a background tint, or a badge instead.
+  The hero has two `.callout` boxes: the `mac` one-liner and the BTS Key DMG download. The BTS Key
   chip hardcodes the release version, so refresh it with `gh release view --repo newids/bts-key-imac`.
-- `theme.js` — the only script: the 라이트·다크·시스템 toggle in the masthead. Loaded blocking in `<head>` so
+- `theme.js` — the only script: the 라이트·다크·시스템 toggle in the top bar. Loaded blocking in `<head>` so
   the stored choice applies before first paint; it reads/writes `localStorage` inside try/catch.
 - `README.md` — GitHub-facing summary with the main links. Keep it in sync with `index.html`.
 - `_config.yml` — only sets the theme.
