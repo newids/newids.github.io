@@ -5,10 +5,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## What this repo is
 
 The GitHub Pages **user site** for `newids` (served at https://newids.github.io/). It is a Jekyll site using the
-`jekyll-theme-cayman` theme, built by GitHub Pages itself on every push to `master`. There is no local build
+`jekyll-theme-cayman` theme, built by GitHub Pages itself on every push to `main`. There is no local build
 tooling (no Gemfile, no package.json, Jekyll is not installed locally) and no tests.
 
-Deploy = push to `master`, then check https://newids.github.io/ after GitHub Pages rebuilds.
+Deploy = push to `main`, then check https://newids.github.io/ after GitHub Pages rebuilds.
 
 ## Files
 
