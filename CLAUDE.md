@@ -32,7 +32,10 @@ Deploy = push to `main`, then check https://newids.github.io/ after GitHub Pages
   `.relay` strip repeat numbers from the page, so update them together with the counts above.
   `.entries` rows are full-width table rows: animate the cells in place, never fly, tilt or bounce whole rows.
   Player and video links carry `.play` (▶ mark). The mission repos keep no mp4 in git: their Actions record the
-  narrated video and publish it to Pages, so link to the `newids.github.io/<repo>/…mp4` URL given in each repo's README.
+  narrated video and publish it to Pages, so link to the `newids.github.io/<repo>/…mp4` URL given in each repo's README
+  (now `video/walkthrough.mp4` nearly everywhere; B1-1 publishes only a player page). Those paths have moved before, so re-check them.
+  Repo links are the GitHub icon `.gh` (`#i-github` symbol, with an `aria-label`), never a "저장소" text button; it sits last in
+  its cell so the icons line up. The tech stack goes in `.stack` under the description, not among the links.
 - `theme.js` — the 라이트·다크·시스템 toggle in the top bar. Loaded blocking in `<head>` so
   the stored choice applies before first paint; it reads/writes `localStorage` inside try/catch.
 - `README.md` — GitHub-facing summary with the main links. Keep it in sync with `index.html`.
