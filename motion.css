@@ -70,6 +70,7 @@ body { overflow-x: clip; }
   display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-m); align-items: center;
   padding-inline: var(--space-m); border: 1px solid var(--line); border-radius: calc(var(--radius) + 0.25rem); background: var(--tint);
 }
+@media (max-width: 23.4rem) { .relay { --card: 10rem; } } /* 좁은 화면에서는 카드 제목이 여러 줄이 된다 */
 .relay__film { align-self: stretch; position: relative; }
 .relay__strip {
   position: absolute; inset-inline: 0; top: calc(50% - var(--card) / 2); display: grid; gap: var(--gap);
