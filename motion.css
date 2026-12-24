@@ -1,0 +1,128 @@
+/* 모션그래픽 효과의 모양. 움직임은 motion.js 가 맡는다.
+   여기 적힌 상태가 곧 "끝난 상태"라서 스크립트가 없거나 동작 줄이기를 켜도 내용이 모두 보인다.
+   동작 문법 참고: https://github.com/Vincentwei1021/video-shotcraft (Apache-2.0) */
+
+body { overflow-x: clip; }
+.m-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.m-ghost { -webkit-user-select: none; user-select: none; }
+.m-off { opacity: 0; }
+.m-caret { display: inline-block; width: 0.5ch; height: 1.05em; margin-right: -0.5ch; vertical-align: -0.16em; background: currentColor; }
+
+/* ---------- glass-pill-dictation-typing: 갱신일 ---------- */
+.pill {
+  position: relative; isolation: isolate;
+  background: color-mix(in oklch, var(--surface) 72%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
+}
+/* 안쪽 빛과 뒤쪽 빛. 평소에는 꺼져 있고 글자가 들어오는 동안만 켜졌다가 물러난다. */
+.pill__light, .pill__sun { position: absolute; z-index: -1; border-radius: inherit; opacity: 0; pointer-events: none; }
+.pill__light { inset: 0; background: linear-gradient(90deg, transparent, color-mix(in oklch, var(--accent) 18%, transparent) 38%, color-mix(in oklch, var(--accent) 55%, transparent)); }
+.pill__sun { inset: -0.6rem -1rem; background: radial-gradient(closest-side, color-mix(in oklch, var(--accent) 45%, transparent), transparent); }
+.wave { display: inline-flex; align-items: center; gap: 2px; height: 0.9rem; }
+.wave i { width: 2px; border-radius: 2px; background: var(--accent); }
+.wave i:nth-child(1) { height: 0.8rem; }
+.wave i:nth-child(2) { height: 0.45rem; }
+.wave i:nth-child(3) { height: 0.65rem; }
+.wave i:nth-child(4) { height: 0.38rem; }
+.wave i:nth-child(5) { height: 0.55rem; }
+
+/* ---------- vertical-word-roll-blur-cycle: 제목 끝 단어 ---------- */
+.roll { position: relative; display: inline-block; white-space: nowrap; }
+.roll__mask {
+  position: absolute; inset: -0.1em -0.1em -0.36em; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 76%, transparent);
+  mask-image: linear-gradient(transparent, #000 9%, #000 76%, transparent);
+}
+.roll__row { position: absolute; left: 0.1em; top: 0.1em; will-change: transform; }
+
+/* ---------- integration-hub-map: 첫 화면 오른쪽 ---------- */
+.hub { display: none; }
+@media (min-width: 60rem) {
+  .hero__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); gap: var(--space-m); align-items: center; }
+  .hub { display: block; position: relative; aspect-ratio: 420 / 320; }
+}
+.hub svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hub path { fill: none; stroke: var(--tone); stroke-linecap: round; }
+.hub__pipe { stroke-width: 3; opacity: 0.4; }
+.hub__pulse { stroke-width: 4; stroke-dasharray: 12 200; stroke-dashoffset: 14; opacity: 0; }
+.hub__node {
+  position: absolute; translate: -50% -50%; display: flex; align-items: baseline; gap: 0.45rem; white-space: nowrap;
+  padding: 0.55rem 0.9rem; border: 1px solid color-mix(in oklch, var(--tone) 30%, transparent); border-radius: 999px;
+  background: var(--tone-wash); color: var(--tone); font-size: var(--step--1); font-weight: 650;
+}
+.hub__node b { font: 600 0.78rem/1 var(--font-mono); }
+.hub__stage { position: absolute; left: 50%; top: 50%; width: 32%; height: 46%; translate: -50% -50%; perspective: 900px; }
+.hub__card { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateY(180deg); }
+.hub__face {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 0.35rem;
+  -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface);
+  font-size: 0.78rem; color: var(--ink-soft); white-space: nowrap;
+}
+.hub__face b { font-size: 2.6rem; font-weight: 780; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.hub__face--new { transform: rotateY(180deg); background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.hub__flash { position: absolute; inset: -8%; border-radius: 40%; background: var(--accent); filter: blur(22px); opacity: 0; }
+
+/* ---------- word-relay-filmstrip: 첫 화면과 본문 사이 ---------- */
+.relay {
+  --card: clamp(7.5rem, 5.5rem + 7vw, 11rem); --gap: 1rem; --i: 2;
+  position: relative; height: calc(var(--card) * 1.7); overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-m); align-items: center;
+  padding-inline: var(--space-m); border: 1px solid var(--line); border-radius: calc(var(--radius) + 0.25rem); background: var(--tint);
+}
+.relay__film { align-self: stretch; position: relative; }
+.relay__strip {
+  position: absolute; inset-inline: 0; top: calc(50% - var(--card) / 2); display: grid; gap: var(--gap);
+  transform: translateY(calc(var(--i) * (var(--card) + var(--gap)) * -1));
+}
+.relay__card {
+  height: var(--card); padding: var(--space-s); display: flex; flex-direction: column; justify-content: space-between;
+  border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface); color: var(--ink);
+  transform: scale(0.94); opacity: 0.4; filter: blur(2px);
+  transition: transform 600ms var(--swift), opacity 600ms var(--swift), filter 600ms var(--swift);
+  --swift: cubic-bezier(0.6, 0, 0.15, 1);
+}
+.relay__card:nth-child(even) { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.relay__card.is-on { transform: none; opacity: 1; filter: none; }
+.relay__card b { font-size: var(--step-1); font-weight: 750; line-height: 1.25; letter-spacing: -0.02em; }
+.relay__card span { font-size: 0.78rem; }
+.relay__words { font-size: clamp(1.7rem, 0.8rem + 3.8vw, 4rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.04em; white-space: nowrap; }
+.relay__noun { display: block; color: var(--ink-mute); }
+.relay__verbs { position: relative; display: block; height: 1.15em; overflow: hidden; color: var(--accent); }
+.relay__verb { position: absolute; inset: 0 auto auto 0; visibility: hidden; }
+.relay__verb.is-on { visibility: visible; }
+.relay__verb i { display: inline-block; font-style: normal; }
+
+/* ---------- graze-face-tour: 최근 작업 ---------- */
+.feat.is-grazing { transform-style: preserve-3d; }
+
+/* ---------- element-body-moves(contact-shadow-lift): 교본 ----------
+   그림자 두 겹은 책상(.book)에 남고 카드(.book__card)만 떠오른다. */
+.book { --lift: 0; }
+.book::before, .book::after {
+  content: ""; position: absolute; inset: 4%; z-index: 0; border-radius: var(--radius); pointer-events: none;
+  background: light-dark(oklch(20% 0.02 260), oklch(4% 0.005 260));
+  opacity: 0; filter: blur(3px);
+  transition: opacity 260ms var(--ease-out), filter 260ms var(--ease-out), transform 260ms var(--ease-out);
+}
+.book__card {
+  position: relative; z-index: 1; grid-row: 1 / -1; display: grid; grid-template-rows: subgrid; min-width: 0; overflow: hidden;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  /* 내려올 때 살짝 지나쳐 눌렸다가 돌아온다 */
+  transition: transform 300ms cubic-bezier(0.5, 0, 0.35, 1.3), border-color 200ms var(--ease-out);
+}
+.book:hover .book__card { border-color: color-mix(in oklch, var(--tone) 45%, var(--line)); }
+@media (prefers-reduced-motion: no-preference) {
+  .book:hover, .book:focus-within, .book.is-lifted { z-index: 2; }
+  .book:hover .book__card, .book:focus-within .book__card, .book.is-lifted .book__card {
+    transform: translateY(-22px) scale(1.04); transition-duration: 380ms, 200ms; transition-timing-function: var(--ease-out);
+  }
+  .book:hover::before, .book:focus-within::before, .book.is-lifted::before { opacity: 0.2; filter: blur(14px); transform: translateY(8px); }
+  .book:hover::after, .book:focus-within::after, .book.is-lifted::after { opacity: 0.22; filter: blur(30px); transform: translate(10px, 20px) scale(1.04); }
+}
+
+/* ---------- list-stack-press: 목록 ---------- */
+.entry h3 a { background: linear-gradient(var(--accent-wash), var(--accent-wash)) no-repeat 0 100% / 0% 100%; }
+.count .m-reel { display: inline-block; height: 1em; overflow: hidden; vertical-align: top; }
+.count .m-reel > span { display: block; }
+.count .m-reel > span > span { display: block; height: 1em; text-align: right; }

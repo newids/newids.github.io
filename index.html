@@ -120,7 +120,6 @@ body::before {
   padding: 0.3rem 0.8rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
   font-size: var(--step--1); color: var(--ink-soft);
 }
-.eyebrow__dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--accent); }
 .hero__title {
   margin: var(--space-s) 0 0; max-width: 12ch;
   font-size: var(--step-3); font-weight: 800; line-height: 1.04; letter-spacing: -0.04em; text-wrap: balance;
@@ -174,16 +173,6 @@ body::before {
   .reveal:nth-child(5) { animation-delay: 280ms; }
   @keyframes rise { to { opacity: 1; transform: none; } }
 }
-/* 스크롤 등장: 지원하는 브라우저에서만. 지원하지 않으면 그대로 보인다. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .feat, .book, .entries {
-      animation: enter linear both; animation-timeline: view(); animation-range: entry 0% entry 28%;
-    }
-    @keyframes enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-  }
-}
-
 /* ---------- 본문 배치와 목차 ---------- */
 .body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-m); padding-block: var(--space-m) var(--space-l); }
 .rail { font-size: var(--step--1); min-width: 0; }
@@ -238,12 +227,9 @@ main { min-width: 0; display: flex; flex-direction: column; gap: var(--space-l);
 @media (min-width: 40rem) { .books { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 80rem) { .books { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .book {
-  position: relative; min-width: 0; overflow: hidden; background: var(--surface);
-  border: 1px solid var(--line); border-radius: var(--radius);
+  position: relative; min-width: 0;
   display: grid; grid-template-rows: subgrid; grid-row: span 2; gap: 0;
-  transition: border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
 }
-.book:hover { border-color: color-mix(in oklch, var(--tone) 45%, var(--line)); box-shadow: 0 18px 40px -28px color-mix(in oklch, var(--ink) 45%, transparent); }
 .book__cover { padding: var(--space-s) var(--space-s) var(--space-m); background: var(--tone-wash); display: grid; gap: 1.6rem; align-content: space-between; }
 .book__cover .kicker { color: var(--ink-soft); }
 .book__cover .no { background: var(--surface); }
@@ -295,6 +281,8 @@ span.tag { background: var(--tint); border-color: transparent; }
 .footer .date { color: var(--ink-mute); white-space: nowrap; }
 .footer .sig { font-weight: 750; color: var(--ink); }
 </style>
+<link rel="stylesheet" href="motion.css">
+<script src="motion.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#index">본문으로 건너뛰기</a>
@@ -314,9 +302,29 @@ span.tag { background: var(--tint); border-color: transparent; }
 </div>
 
 <header class="page hero" aria-label="소개">
-  <p class="eyebrow reveal"><span class="eyebrow__dot" aria-hidden="true"></span>2026년 12월 24일 갱신</p>
-  <h1 class="hero__title reveal">JS Choi의 저장소 <em>색인</em></h1>
+  <div class="hero__top">
+  <div>
+  <p class="eyebrow pill reveal"><span class="pill__sun" aria-hidden="true"></span><span class="pill__light" aria-hidden="true"></span><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="pill__text">2026년 12월 24일 갱신</span></p>
+  <h1 class="hero__title reveal">JS Choi의 저장소 <em class="roll" data-roll="교본 미션 도구">색인</em></h1>
   <p class="hero__lede reveal">GitHub 공개 저장소 55개 중 31개를 4개 분류로 정리했습니다. 각 항목은 배포 페이지와 소스 저장소 링크를 포함합니다.</p>
+  </div>
+  <div class="hub reveal" aria-hidden="true">
+    <svg viewBox="0 0 420 320">
+      <g style="--h: 310"><path class="hub__pipe" pathLength="100" d="M59 45 C59 120 90 140 143 145"/><path class="hub__pulse" pathLength="100" d="M59 45 C59 120 90 140 143 145"/></g>
+      <g style="--h: 150"><path class="hub__pipe" pathLength="100" d="M361 45 C361 120 330 140 277 145"/><path class="hub__pulse" pathLength="100" d="M361 45 C361 120 330 140 277 145"/></g>
+      <g style="--h: 255"><path class="hub__pipe" pathLength="100" d="M59 275 C59 200 90 180 143 175"/><path class="hub__pulse" pathLength="100" d="M59 275 C59 200 90 180 143 175"/></g>
+      <g style="--h: 195"><path class="hub__pipe" pathLength="100" d="M361 275 C361 200 330 180 277 175"/><path class="hub__pulse" pathLength="100" d="M361 275 C361 200 330 180 277 175"/></g>
+    </svg>
+    <span class="hub__node" style="--h: 310; left: 14%; top: 14%">최근 작업 <b>2</b></span>
+    <span class="hub__node" style="--h: 150; left: 86%; top: 14%">교본 <b>4</b></span>
+    <span class="hub__node" style="--h: 255; left: 14%; top: 86%">미션 <b>17</b></span>
+    <span class="hub__node" style="--h: 195; left: 86%; top: 86%">도구 <b>8</b></span>
+    <div class="hub__stage">
+      <span class="hub__flash"></span>
+      <div class="hub__card"><span class="hub__face"><b>55</b>공개 저장소</span><span class="hub__face hub__face--new"><b>31</b>색인에 실음</span></div>
+    </div>
+  </div>
+  </div>
   <ul class="stats reveal">
     <li><a class="stat" href="#featured"><span class="stat__v"><span class="num">2</span>건</span><span class="stat__k">최근 작업</span></a></li>
     <li><a class="stat" href="#books"><span class="stat__v"><span class="num">4</span>건</span><span class="stat__k">교본 · 교안</span></a></li>
@@ -326,7 +334,7 @@ span.tag { background: var(--tint); border-color: transparent; }
   <div class="callouts reveal">
     <aside class="callout" aria-labelledby="callout-label">
       <span class="callout__label" id="callout-label">iMac 실습 환경 한 줄 설정</span>
-      <code class="callout__cmd">curl -fsSL newids.github.io/mac | sh</code>
+      <code class="callout__cmd" data-draft="설정 창을 하나씩 열기">curl -fsSL newids.github.io/mac | sh</code>
       <span class="callout__note">세벌식 최종은 <code>sh -s -- han3final</code> · <a href="https://newids.github.io/imac-setup/">안내 페이지</a></span>
     </aside>
     <aside class="callout" aria-labelledby="callout-btskey-label">
@@ -336,6 +344,17 @@ span.tag { background: var(--tint); border-color: transparent; }
     </aside>
   </div>
 </header>
+
+<div class="page" aria-hidden="true">
+  <div class="relay">
+    <div class="relay__film"><div class="relay__strip">
+      <div class="relay__card"><b>AICE Associate 딥러닝 실전 교본</b><span>8개 챕터 · 도해 46개</span></div>
+      <div class="relay__card"><b>Mini Redis</b><span>자료구조 직접 구현 · 테스트 159개</span></div>
+      <div class="relay__card is-on"><b>GEN·QR</b><span>브라우저에서 여는 도구</span></div>
+    </div></div>
+    <div class="relay__words"><span class="relay__noun">저장소로</span><span class="relay__verbs"><span class="relay__verb"><i>배</i><i>우</i><i>기</i></span><span class="relay__verb"><i>풀</i><i>어</i><i>보</i><i>기</i></span><span class="relay__verb is-on"><i>써</i><i>보</i><i>기</i></span></span></div>
+  </div>
+</div>
 
 <div class="page body">
   <nav class="rail" aria-label="목차">
@@ -386,7 +405,7 @@ span.tag { background: var(--tint); border-color: transparent; }
         <p>브라우저에서 바로 열리는 e-book 세 권과 저장소로 공개한 교안 한 건. 위의 머신러닝 이론 교본은 딥러닝 실전 교본의 선행 과정입니다.</p>
       </div>
       <ul class="books">
-        <li class="book" style="--h: 150">
+        <li class="book" style="--h: 150"><div class="book__card">
           <div class="book__cover">
             <div class="kicker"><span class="no">03</span><span>딥러닝 · AICE 대비</span></div>
             <h3><a href="https://newids.github.io/dl4aice/">AICE Associate 딥러닝 실전 교본</a></h3>
@@ -395,8 +414,8 @@ span.tag { background: var(--tint); border-color: transparent; }
             <p>AICE Associate 실기의 딥러닝 파트를 8개 챕터와 도해 46개로 정리했습니다. 챕터별 빈칸 채우기 실습 42문항과 14문항 CBT 모의고사 6회분이 있습니다.</p>
             <span class="go">읽기</span>
           </div>
-        </li>
-        <li class="book" style="--h: 255">
+        </div></li>
+        <li class="book" style="--h: 255"><div class="book__card">
           <div class="book__cover">
             <div class="kicker"><span class="no">04</span><span>Python · AICE 대비</span></div>
             <h3><a href="https://newids.github.io/python4js/">JavaScript 개발자를 위한 Python</a></h3>
@@ -405,8 +424,8 @@ span.tag { background: var(--tint); border-color: transparent; }
             <p>AICE Associate·Professional 실기를 JS와의 차이 중심으로 준비합니다. 본문 예제 223개를 모두 실제 실행으로 검증했습니다.</p>
             <span class="go">읽기</span>
           </div>
-        </li>
-        <li class="book" style="--h: 195">
+        </div></li>
+        <li class="book" style="--h: 195"><div class="book__card">
           <div class="book__cover">
             <div class="kicker"><span class="no">05</span><span>Python · 입문</span></div>
             <h3><a href="https://newids.github.io/python4e1/">미션 파이썬</a></h3>
@@ -415,8 +434,8 @@ span.tag { background: var(--tint); border-color: transparent; }
             <p>Codyssey 미션 1–3을 완주하는 데 필요한 최소한의 파이썬만 담았습니다. 각 장을 읽고 나면 미션 요구사항 하나를 직접 구현할 수 있게 구성했습니다.</p>
             <span class="go">읽기</span>
           </div>
-        </li>
-        <li class="book" style="--h: 310">
+        </div></li>
+        <li class="book" style="--h: 310"><div class="book__card">
           <div class="book__cover">
             <div class="kicker"><span class="no">06</span><span>교안 · React 입문 과정</span></div>
             <h3><a href="https://github.com/newids/react-first-steps">React 첫걸음</a></h3>
@@ -425,7 +444,7 @@ span.tag { background: var(--tint); border-color: transparent; }
             <p>React를 처음 접하는 사람을 위한 2시간×3일 과정. 일자별 교안, 실습 가이드 lab0–7, 치트시트와 복습 퀴즈, 강사용 진행표를 한 저장소에 모았습니다.</p>
             <span class="go">저장소 보기</span>
           </div>
-        </li>
+        </div></li>
       </ul>
     </section>
 

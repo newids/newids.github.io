@@ -25,7 +25,12 @@ Deploy = push to `main`, then check https://newids.github.io/ after GitHub Pages
   pseudo-element); use a full 1px border, a background tint, or a badge instead.
   The hero has two `.callout` boxes: the `mac` one-liner and the BTS Key DMG download. The BTS Key
   chip hardcodes the release version, so refresh it with `gh release view --repo newids/bts-key-imac`.
-- `theme.js` — the only script: the 라이트·다크·시스템 toggle in the top bar. Loaded blocking in `<head>` so
+- `motion.css` + `motion.js` — eight one-shot motion effects adapted from `Vincentwei1021/video-shotcraft` (named in the
+  comments). The markup and `motion.css` hold the finished state; `motion.js` (deferred) only animates towards it and
+  restores the original text, so the page is complete without JS or with `prefers-reduced-motion`. Keep it that way: never
+  hide content in CSS and rely on the script to reveal it. The `.hub` map (55, 31 and four category counts) and the
+  `.relay` strip repeat numbers from the page, so update them together with the counts above.
+- `theme.js` — the 라이트·다크·시스템 toggle in the top bar. Loaded blocking in `<head>` so
   the stored choice applies before first paint; it reads/writes `localStorage` inside try/catch.
 - `README.md` — GitHub-facing summary with the main links. Keep it in sync with `index.html`.
 - `_config.yml` — only sets the theme.
