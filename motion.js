@@ -213,54 +213,69 @@
     }
   }
 
-  /* list-stack-press: 항목이 내려앉을 때마다 목록이 눌리고, 첫 묶음은 건수도 한 칸씩 오른다 */
-  function countUp(badge, steps) {
+  /* 목록: 줄은 제자리에 두고, 번호 → 제목 → 설명 → 태그 순으로 칸을 채운다 */
+  function countUp(badge, steps, duration) {
     var text = badge.textContent, total = parseInt(text, 10);
     var g = ghost(badge);
     var windowEl = make('span', 'm-reel'), reel = make('span');
     for (var n = total - steps; n <= total; n++) reel.append(make('span', '', String(n)));
     windowEl.append(reel);
     g.copy.append(windowEl, text.replace(String(total), ''));
-    var at = 0;
-    return function () {
-      var turn = reel.animate([{ transform: 'translateY(' + -at + 'em)' }, { transform: 'translateY(' + -(at + 1) + 'em)' }],
-        { duration: 130, easing: 'cubic-bezier(0.25, 0.8, 0.25, 1)', fill: 'forwards' });
-      at += 1;
-      if (at === steps) turn.finished.then(g.restore, g.restore);
-    };
+    reel.animate([{ transform: 'none' }, { transform: 'translateY(' + -steps + 'em)' }],
+      { duration: duration, easing: EASE_OUT, fill: 'forwards' }).finished.then(g.restore, g.restore);
   }
-  function stack(list) {
-    var BEAT = 150, FLY = 520, nextAt = 0, isFirst = true, parity = 0;
-    var badge = $('.count', list.closest('section'));
-    function land(row, delay, tick) {
-      parity = 1 - parity;
-      var tilt = parity ? 1.6 : -1.6;
-      row.animate([
-        { opacity: 0, transform: 'translateY(120px) rotate(' + tilt + 'deg) scale(1.04)' },
-        { opacity: 1, offset: 0.35 },
-        { opacity: 1, transform: 'none' }
-      ], { duration: FLY, delay: delay, easing: 'cubic-bezier(0.45, 0.05, 0.25, 1.08)', fill: 'backwards' }).finished.then(function () {
-        if (tick) tick();
-        list.animate([{ transform: 'none' }, { transform: 'translateY(6px)' }, { transform: 'none' }], { duration: 270, easing: 'ease-out' });
-        $('h3 a', row).animate([
-          { backgroundSize: '0% 100%' }, { backgroundSize: '100% 100%', offset: 0.45 }, { backgroundSize: '100% 100%', offset: 0.7 }, { backgroundSize: '100% 0%' }
-        ], { duration: 700, delay: 90, easing: 'ease-out' });
-      }, function () {});
+  function prepareRow(row) {
+    function cell(sel, from, to, duration, delay) {
+      var a = $(sel, row).animate([from, to], { duration: duration, delay: delay, easing: EASE_OUT, fill: 'backwards' });
+      a.pause();
+      return a;
     }
+    return [
+      cell('.n', { transform: 'translateY(100%)', clipPath: 'inset(0 0 100% 0)' }, { transform: 'none', clipPath: 'inset(0 0 0 0)' }, 420, 0),
+      cell('h3', { clipPath: 'inset(-10% 100% -10% 0)' }, { clipPath: 'inset(-10% 0 -10% 0)' }, 620, 60),
+      cell('p', { opacity: 0 }, { opacity: 1 }, 460, 200),
+      cell('.tags', { opacity: 0 }, { opacity: 1 }, 420, 320)
+    ];
+  }
+  function fillRows(list) {
+    var BEAT = 70, SHOWN = 0.35, nextAt = 0, isFirst = true, prepared = new Map();
+    var badge = $('.count', list.closest('section'));
     var io = new IntersectionObserver(function (seen) {
-      var rows = seen.filter(function (e) { return e.isIntersecting; }).map(function (e) { return e.target; });
-      if (!rows.length) return;
-      var tick = isFirst && badge ? countUp(badge, rows.length) : null;
+      var ready = seen.filter(function (e) {
+        // 가장자리에 걸치면 준비만 하고, 읽을 만큼 들어왔을 때 채운다
+        if (e.isIntersecting && !prepared.has(e.target)) prepared.set(e.target, prepareRow(e.target));
+        return e.isIntersecting && e.intersectionRatio >= SHOWN;
+      });
+      if (!ready.length) return;
+      if (isFirst && badge) countUp(badge, ready.length, 500 + ready.length * BEAT);
       isFirst = false;
-      rows.forEach(function (row) {
-        io.unobserve(row);
+      ready.forEach(function (e) {
+        io.unobserve(e.target);
         var now = performance.now();
         nextAt = Math.max(now, nextAt);
-        land(row, nextAt - now, tick);
+        setTimeout(function () { prepared.get(e.target).forEach(function (a) { a.play(); }); }, nextAt - now);
         nextAt += BEAT;
       });
-    });
+    }, { threshold: [0, SHOWN] });
     $$('.entry', list).forEach(function (row) { io.observe(row); });
+  }
+
+  /* 마우스 오버: 배경 하나가 포인터를 따라 줄에서 줄로 미끄러진다 */
+  function glide(list) {
+    function moveTo(row) {
+      list.style.setProperty('--top', row.offsetTop + 'px');
+      list.style.setProperty('--bottom', list.clientHeight - row.offsetTop - row.offsetHeight + 'px');
+    }
+    list.classList.add('has-glide');
+    $$('.entry', list).forEach(function (row) {
+      row.addEventListener('pointerenter', function () {
+        moveTo(row);
+        if (list.classList.contains('is-gliding')) return;
+        void getComputedStyle(list, '::before').clipPath; // 처음 들어올 때는 미끄러지지 않고 그 줄에서 나타난다
+        list.classList.add('is-gliding');
+      });
+    });
+    list.addEventListener('pointerleave', function () { list.classList.remove('is-gliding'); });
   }
 
   /* 마우스 오버: 카드가 포인터 쪽으로 기울고, 제목과 필름 띠는 한 번 더 재생된다 */
@@ -289,6 +304,7 @@
   function initHover() {
     if (!matchMedia('(hover: hover)').matches) return;
     $$('.feat').forEach(tilt);
+    $$('.entries').forEach(glide);
     var word = $('[data-roll]'), film = $('.relay');
     if (word) word.addEventListener('pointerenter', function () { rollWord(word); });
     if (film) film.addEventListener('pointerenter', function () { relay(film); });
@@ -302,7 +318,7 @@
     onceVisible($('.relay'), 0.6, relay);
     $$('.feat').forEach(function (card, i) { onceVisible(card, 0.15, function () { graze(card, i % 2); }); });
     onceVisible($('.books'), 0.4, callBooks);
-    $$('.entries').forEach(stack);
+    $$('.entries').forEach(fillRows);
     initHover();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

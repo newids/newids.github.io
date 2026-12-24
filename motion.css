@@ -121,8 +121,15 @@ body { overflow-x: clip; }
   .book:hover::after, .book:focus-within::after, .book.is-lifted::after { opacity: 0.22; filter: blur(30px); transform: translate(10px, 20px) scale(1.04); }
 }
 
-/* ---------- list-stack-press: 목록 ---------- */
-.entry h3 a { background: linear-gradient(var(--accent-wash), var(--accent-wash)) no-repeat 0 100% / 0% 100%; }
+/* ---------- 목록: 줄은 고정, 칸이 채워지고 배경이 줄을 따라 미끄러진다 ---------- */
+.entry .n { align-self: start; }
+.entries { position: relative; isolation: isolate; }
+.entries.has-glide::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--tint);
+  clip-path: inset(var(--top, 0) 0 var(--bottom, 100%) 0); opacity: 0; transition: opacity 180ms var(--ease-out);
+}
+.entries.is-gliding::before { opacity: 1; transition: opacity 180ms var(--ease-out), clip-path 260ms var(--ease-out); }
+.entries.has-glide .entry:hover { background: none; }
 .count .m-reel { display: inline-block; height: 1em; overflow: hidden; vertical-align: top; }
 .count .m-reel > span { display: block; }
 .count .m-reel > span > span { display: block; height: 1em; text-align: right; }
@@ -135,10 +142,10 @@ body { overflow-x: clip; }
 
 /* ---------- 마우스 오버 ----------
    transform 은 등장 효과가 쓰므로 여기서는 translate·scale·rotate 개별 속성을 쓴다. */
-.brand__mark, .stat .num, .hub__node, .entry .n, .tag.play::before { transition: translate 220ms var(--ease-out), scale 220ms var(--ease-out), rotate 220ms var(--ease-out), color 150ms var(--ease-out); }
+.brand__mark, .stat .num, .hub__node, .tag.play::before { transition: translate 220ms var(--ease-out), scale 220ms var(--ease-out), rotate 220ms var(--ease-out), color 150ms var(--ease-out); }
 .stat, .callout { transition: translate 240ms var(--ease-out), box-shadow 240ms var(--ease-out), border-color 180ms var(--ease-out), background-color 180ms var(--ease-out); }
 .tag.live, .tag.src, .rail a, .callout__btn { transition: translate 180ms var(--ease-out), background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out); }
-.entry h3 a { transition: background-size 320ms var(--ease-out), color 150ms var(--ease-out); }
+.entry h3 a { transition: color 150ms var(--ease-out); }
 .hub__card { transition: transform 620ms cubic-bezier(0.33, 1, 0.68, 1); }
 .callout__btn span, .about-link::after, .book .go::after { display: inline-block; transition: translate 200ms var(--ease-out); }
 .about-link::after { content: "\2197"; margin-left: 0.3em; }
@@ -146,7 +153,7 @@ body { overflow-x: clip; }
 
 .stat:hover .num, .stat:focus-visible .num { color: var(--accent); }
 .callout:hover { border-color: var(--line-strong); }
-.entry:hover h3 a, .entry h3 a:focus-visible { background-size: 100% 100%; }
+.entry:hover h3 a { color: var(--accent); }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .brand:hover .brand__mark { rotate: -8deg; scale: 1.08; }
@@ -157,7 +164,6 @@ body { overflow-x: clip; }
   .rail a:hover { translate: 4px 0; }
   .tag.live:hover, .tag.src:hover { translate: 0 -2px; }
   .tag.play:hover::before { scale: 1.2; }
-  .entry:hover .n { translate: 4px 0; }
   .hub__node:hover { scale: 1.1; }
   .hub__stage:hover .hub__card { transform: rotateY(0deg); } /* 뒤집어 전체 55개를 다시 보여 준다 */
   .feat { transition: transform 260ms var(--ease-out), border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
