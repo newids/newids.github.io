@@ -126,3 +126,40 @@ body { overflow-x: clip; }
 .count .m-reel { display: inline-block; height: 1em; overflow: hidden; vertical-align: top; }
 .count .m-reel > span { display: block; }
 .count .m-reel > span > span { display: block; height: 1em; text-align: right; }
+
+/* ---------- 재생기·영상 링크의 재생 표시 ---------- */
+.tag.play::before {
+  content: ""; display: inline-block; width: 0.55em; height: 0.65em; margin-right: 0.4em;
+  background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+/* ---------- 마우스 오버 ----------
+   transform 은 등장 효과가 쓰므로 여기서는 translate·scale·rotate 개별 속성을 쓴다. */
+.brand__mark, .stat .num, .hub__node, .entry .n, .tag.play::before { transition: translate 220ms var(--ease-out), scale 220ms var(--ease-out), rotate 220ms var(--ease-out), color 150ms var(--ease-out); }
+.stat, .callout { transition: translate 240ms var(--ease-out), box-shadow 240ms var(--ease-out), border-color 180ms var(--ease-out), background-color 180ms var(--ease-out); }
+.tag.live, .tag.src, .rail a, .callout__btn { transition: translate 180ms var(--ease-out), background-color 150ms var(--ease-out), border-color 150ms var(--ease-out), color 150ms var(--ease-out); }
+.entry h3 a { transition: background-size 320ms var(--ease-out), color 150ms var(--ease-out); }
+.hub__card { transition: transform 620ms cubic-bezier(0.33, 1, 0.68, 1); }
+.callout__btn span, .about-link::after, .book .go::after { display: inline-block; transition: translate 200ms var(--ease-out); }
+.about-link::after { content: "\2197"; margin-left: 0.3em; }
+.book .go::after { content: "\2197"; margin-left: 0.3em; }
+
+.stat:hover .num, .stat:focus-visible .num { color: var(--accent); }
+.callout:hover { border-color: var(--line-strong); }
+.entry:hover h3 a, .entry h3 a:focus-visible { background-size: 100% 100%; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .brand:hover .brand__mark { rotate: -8deg; scale: 1.08; }
+  .about-link:hover::after, .book:hover .go::after { translate: 3px -3px; }
+  .stat:hover, .callout:hover { translate: 0 -6px; box-shadow: 0 22px 36px -24px color-mix(in oklch, var(--ink) 50%, transparent); }
+  .stat:hover .num { scale: 1.08; transform-origin: 0 100%; }
+  .callout__btn:hover span { translate: 0 4px; }
+  .rail a:hover { translate: 4px 0; }
+  .tag.live:hover, .tag.src:hover { translate: 0 -2px; }
+  .tag.play:hover::before { scale: 1.2; }
+  .entry:hover .n { translate: 4px 0; }
+  .hub__node:hover { scale: 1.1; }
+  .hub__stage:hover .hub__card { transform: rotateY(0deg); } /* 뒤집어 전체 55개를 다시 보여 준다 */
+  .feat { transition: transform 260ms var(--ease-out), border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
+  .feat:hover { transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); box-shadow: 0 30px 50px -30px color-mix(in oklch, var(--ink) 50%, transparent); }
+}

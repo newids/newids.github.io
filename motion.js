@@ -66,6 +66,7 @@
 
   /* vertical-word-roll-blur-cycle: 교본 → 미션 → 도구 → 색인 */
   function rollWord(em) {
+    if ($('.roll__mask', em)) return; // 이미 도는 중
     var last = em.textContent;
     var words = em.dataset.roll.split(' ').concat(last);
     var STEP = 1150, TURN = 560, HOLD = 650;
@@ -158,6 +159,8 @@
 
   /* word-relay-filmstrip: 단어가 바뀌는 순간에만 필름이 한 칸 움직인다 */
   async function relay(panel) {
+    if (panel.dataset.busy) return;
+    panel.dataset.busy = '1';
     var strip = $('.relay__strip', panel);
     var cards = $$('.relay__card', panel), verbs = $$('.relay__verb', panel);
     function focus(i) {
@@ -178,6 +181,8 @@
         letter.animate([{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 420, delay: k * 50, easing: EASE_OUT, fill: 'backwards' });
       });
     }
+    await wait(600);
+    delete panel.dataset.busy;
   }
 
   /* graze-face-tour: 기울어진 카드 위에 떠 있던 글이 차례로, 겹쳐서 내려앉는다 */
@@ -258,6 +263,37 @@
     $$('.entry', list).forEach(function (row) { io.observe(row); });
   }
 
+  /* 마우스 오버: 카드가 포인터 쪽으로 기울고, 제목과 필름 띠는 한 번 더 재생된다 */
+  function tilt(card) {
+    var MAX_DEG = 5, queued = false, point = null;
+    card.addEventListener('pointermove', function (e) {
+      point = { x: e.clientX, y: e.clientY };
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () {
+        queued = false;
+        if (!point) return;
+        var box = card.parentElement.getBoundingClientRect(); // 기울지 않는 목록을 기준으로 잰다
+        var x = clamp01((point.x - box.left - card.offsetLeft + card.parentElement.offsetLeft) / card.offsetWidth);
+        var y = clamp01((point.y - box.top - card.offsetTop + card.parentElement.offsetTop) / card.offsetHeight);
+        card.style.setProperty('--ry', ((x - 0.5) * 2 * MAX_DEG).toFixed(2) + 'deg');
+        card.style.setProperty('--rx', ((0.5 - y) * 2 * MAX_DEG).toFixed(2) + 'deg');
+      });
+    });
+    card.addEventListener('pointerleave', function () {
+      point = null;
+      card.style.removeProperty('--rx');
+      card.style.removeProperty('--ry');
+    });
+  }
+  function initHover() {
+    if (!matchMedia('(hover: hover)').matches) return;
+    $$('.feat').forEach(tilt);
+    var word = $('[data-roll]'), film = $('.relay');
+    if (word) word.addEventListener('pointerenter', function () { rollWord(word); });
+    if (film) film.addEventListener('pointerenter', function () { relay(film); });
+  }
+
   function init() {
     onceVisible($('.pill'), 0, dictate);
     onceVisible($('[data-roll]'), 0, rollWord);
@@ -267,6 +303,7 @@
     $$('.feat').forEach(function (card, i) { onceVisible(card, 0.15, function () { graze(card, i % 2); }); });
     onceVisible($('.books'), 0.4, callBooks);
     $$('.entries').forEach(stack);
+    initHover();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
