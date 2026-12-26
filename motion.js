@@ -185,6 +185,32 @@
     delete panel.dataset.busy;
   }
 
+  /* 하이라이트: 한 장으로 겹쳐 있던 화면이 휜 벽으로 펼쳐지고, 포인터를 따라 벽이 조금 돈다 */
+  function fanOut(panel) {
+    var wall = $('.show__wall', panel), CENTER = 4, SWAY = 1.6, at = CENTER, goal = CENTER, running = false;
+    $$('img', wall).forEach(function (img, i) {
+      var far = Math.abs(i - CENTER);
+      img.animate([
+        { transform: 'translateZ(' + -far * 12 + 'px) rotateZ(' + (i - CENTER) * 2.5 + 'deg) scale(0.86)', filter: 'brightness(0.5)', opacity: far < 4 ? 1 : 0 },
+        { transform: 'translateZ(' + -far * 12 + 'px) rotateZ(' + (i - CENTER) * 2.5 + 'deg) scale(0.86)', filter: 'brightness(1.5)', offset: 0.22 },
+        { transform: getComputedStyle(img).transform }
+      ], { duration: 1300, delay: far * 45, easing: EASE_SWIFT, fill: 'backwards' });
+    });
+    function follow() {
+      at += (goal - at) * 0.09;
+      if (Math.abs(goal - at) < 0.002) { at = goal; running = false; }
+      wall.style.setProperty('--a', at.toFixed(4));
+      if (running) requestAnimationFrame(follow);
+    }
+    function aim(to) { goal = to; if (!running) { running = true; requestAnimationFrame(follow); } }
+    if (!matchMedia('(hover: hover)').matches) return;
+    panel.addEventListener('pointermove', function (e) {
+      var box = panel.getBoundingClientRect();
+      aim(CENTER + ((e.clientX - box.left) / box.width - 0.5) * 2 * SWAY);
+    });
+    panel.addEventListener('pointerleave', function () { aim(CENTER); });
+  }
+
   /* graze-face-tour: 기울어진 카드 위에 떠 있던 글이 차례로, 겹쳐서 내려앉는다 */
   function graze(card, order) {
     var DURATION = 1500, base = order * 260;
@@ -316,6 +342,7 @@
     onceVisible($('.hub'), 0.3, connectHub);
     onceVisible($('[data-draft]'), 0.8, retype);
     onceVisible($('.relay'), 0.6, relay);
+    onceVisible($('.show'), 0.25, fanOut);
     $$('.feat').forEach(function (card, i) { onceVisible(card, 0.15, function () { graze(card, i % 2); }); });
     onceVisible($('.books'), 0.4, callBooks);
     $$('.entries').forEach(fillRows);

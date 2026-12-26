@@ -1,0 +1,44 @@
+/* 상영 창. 목록에서 누른 썸네일이 그대로 커져서 화면이 된다(View Transitions). */
+.theater {
+  color-scheme: dark; width: min(96vw, 100rem); max-width: none; max-height: 96dvh; margin: auto; padding: 0; overflow: auto; overscroll-behavior: contain;
+  border: 1px solid var(--line-strong); border-radius: var(--radius); background: oklch(14% 0.01 265); color: var(--ink);
+}
+.theater::backdrop { background: oklch(8% 0.01 265 / 0.86); }
+html:has(.theater[open]) { overflow: hidden; }
+.theater__bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding: 0.7rem 1rem; background: oklch(14% 0.01 265); }
+.theater__bar p { margin: 0; font-weight: 700; margin-right: auto; }
+.theater__bar b { font: 600 0.85rem/1 var(--font-mono); margin-right: 0.4rem; color: var(--ink-soft); }
+.theater__tabs { display: flex; gap: 0.35rem; flex-wrap: wrap; }
+.theater__tabs button { padding: 0.4rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; background: none; font-size: var(--step--1); font-weight: 650; color: var(--ink-soft); }
+.theater__tabs button:not(:disabled, [aria-pressed="true"]):hover { border-color: var(--tone); color: var(--tone); }
+.theater__tabs button[aria-pressed="true"] { background: var(--tone); border-color: var(--tone); color: oklch(16% 0.02 265); }
+.theater__tabs button:disabled { opacity: 0.7; cursor: default; }
+.theater__x { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border: 0; border-radius: 50%; background: var(--tint); }
+.theater__x:hover { background: var(--line); }
+@media (max-width: 40rem) { .theater__bar p { flex: 1 1 60%; } .theater__x { order: 1; } .theater__tabs { order: 2; width: 100%; } }
+.theater__body { display: grid; gap: 0 1rem; padding: 0 1rem 1rem; }
+@media (min-width: 64rem) { .theater__body.has-list { grid-template-columns: minmax(0, 1fr) 21rem; } }
+.theater__main { min-width: 0; }
+.theater__screen { position: relative; aspect-ratio: 16 / 9; max-height: calc(96dvh - 11.5rem); margin-inline: auto; border-radius: 0.7rem; overflow: hidden; background: oklch(5% 0 0); view-transition-name: none; }
+.theater__screen.is-app { aspect-ratio: auto; height: calc(96dvh - 11.5rem); }
+.theater__screen > * { display: block; width: 100%; height: 100%; border: 0; }
+.theater__acts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.8rem; font-size: var(--step--1); }
+.theater__acts button, .theater__acts a, .theater__rate { padding: 0.4rem 0.85rem; border: 1px solid var(--line-strong); border-radius: 999px; background: none; text-decoration: none; }
+.theater__acts button:disabled { opacity: 0.45; cursor: default; }
+.theater__acts button:not(:disabled):hover, .theater__acts a:hover { background: var(--tint); }
+.theater__rate select { border: 0; background: oklch(14% 0.01 265); }
+.theater__nav { margin-left: auto; display: flex; gap: 0.5rem; }
+.theater__intro { margin: 0.8rem 0 0; color: var(--ink-soft); font-size: var(--step--1); max-width: 80ch; }
+.theater__list { min-width: 0; max-height: calc(96dvh - 6rem); overflow: auto; position: relative; }
+.theater__list:empty { display: none; }
+@media (max-width: 63.99rem) { .theater__list { max-height: none; margin-top: 1rem; } }
+.theater__list button { display: grid; grid-template-columns: 2.6rem 1fr; gap: 0 0.4rem; width: 100%; padding: 0.55rem 0.7rem; border: 0; border-radius: 0.6rem; background: none; text-align: left; font-size: var(--step--1); color: var(--ink-soft); }
+.theater__list button:hover { background: var(--tint); }
+.theater__list button[aria-current] { background: oklch(28% 0.06 310); color: var(--ink); }
+.theater__list b { font: 600 0.8rem/1.9 var(--font-mono); }
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(screen) { animation-duration: 480ms; animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1); }
+  ::view-transition-old(screen), ::view-transition-new(screen) { height: 100%; width: 100%; object-fit: cover; }
+  ::view-transition-group(root) { animation-duration: 300ms; }
+}

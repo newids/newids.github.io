@@ -94,6 +94,36 @@ body { overflow-x: clip; }
 .relay__verb.is-on { visibility: visible; }
 .relay__verb i { display: inline-block; font-style: normal; }
 
+/* ---------- integration-hub-map 의 휜 벽을 줄인 하이라이트: watch/ 로 가는 입구 ----------
+   테마와 관계없이 늘 어둡다(color-scheme: dark 가 토큰의 어두운 쪽을 고른다). */
+.show {
+  color-scheme: dark; position: relative; isolation: isolate; overflow: hidden; color: var(--ink);
+  border-radius: calc(var(--radius) + 0.5rem); background: radial-gradient(70% 80% at 50% 34%, oklch(34% 0.09 262), oklch(13% 0.012 265) 78%);
+}
+.show__wall { --w: clamp(9rem, 19vw, 15.5rem); --R: calc(var(--w) * 4); --a: 4; height: calc(var(--w) * 0.98); perspective: calc(var(--w) * 5); }
+.show__in { position: relative; height: 100%; transform-style: preserve-3d; }
+.show__in img {
+  --d: calc(var(--c) - var(--a)); --far: max(var(--d), -1 * var(--d));
+  position: absolute; left: 50%; top: 54%; width: var(--w); height: auto; margin-left: calc(var(--w) / -2); translate: 0 -50%; border-radius: 0.6rem;
+  transform: translateZ(var(--R)) rotateY(calc(var(--d) * -15.2deg)) translateZ(calc(var(--R) * -1));
+  opacity: clamp(0, 4.3 - var(--far), 1); filter: brightness(calc(1 - min(0.62, var(--far) * 0.2)));
+}
+.show__txt { display: grid; justify-items: start; gap: 0.7rem; padding: var(--space-s) var(--space-m) var(--space-m); }
+.show p { margin: 0; }
+.show .show__tag { padding: 0.25rem 0.7rem; border-radius: 999px; background: var(--accent-wash); color: var(--accent); font-size: var(--step--1); font-weight: 650; }
+.show h2 { margin: 0; font-size: clamp(2.1rem, 1.4rem + 2.6vw, 3.6rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.045em; }
+.show h2 a { text-decoration: none; }
+.show__lede { max-width: 52ch; color: var(--ink-soft); }
+.show__kinds { list-style: none; margin: 0.2rem 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.show__kinds a { display: flex; align-items: baseline; gap: 0.45rem; padding: 0.4rem 0.9rem; border-radius: 999px; border: 1px solid color-mix(in oklch, var(--tone) 26%, transparent); background: var(--tone-wash); color: var(--tone); font-size: var(--step--1); font-weight: 650; text-decoration: none; transition: background-color 150ms, color 150ms; }
+.show__kinds a:hover { background: var(--tone); color: var(--bg); }
+.show__kinds b { font: 650 0.85rem/1 var(--font-mono); }
+@media (min-width: 52rem) {
+  .show__txt { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-m); }
+  .show__txt > * { grid-column: 1; }
+  .show__txt > .show__go { grid-area: 2 / 2; align-self: center; }
+}
+
 /* ---------- graze-face-tour: 최근 작업 ---------- */
 .feat.is-grazing { transform-style: preserve-3d; }
 
