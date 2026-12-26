@@ -37,6 +37,24 @@
     });
     writeHash(ask);
   }
+  function fillList(asks, jump) {
+    list.replaceChildren.apply(list, asks.map(function (q) {
+      var b = make('button', { type: 'button' });
+      b.dataset.ask = questionId(q);
+      b.append(make('b', { textContent: questionId(q) }), make('span', { textContent: q.querySelector('.q__name').textContent }));
+      b.title = q.querySelector('.q__txt').textContent;
+      b.addEventListener('click', function () { jump(q); });
+      return b;
+    }));
+  }
+  /* 재생기, 그리고 mp4 없이 페이지가 직접 재생하는 영상(B1-1). 평가 해설 페이지는 #질문 번호로 그 질문을 연다 */
+  function showPage(url, show) {
+    var asks = show.kind === 'eval' ? questions(show.id) : [];
+    var first = asks.find(function (q) { return questionId(q) === show.ask; });
+    var frame = make('iframe', { src: first ? first.href : url, title: show.id.toUpperCase() + ' ' + LABEL[show.kind], allow: 'fullscreen; autoplay' });
+    fillList(asks, function (q) { frame.src = q.href; mark(questionId(q)); });
+    screen.replaceChildren(frame);
+  }
   function showVideo(film, show, play) {
     var video = make('video', { controls: true, playsInline: true, preload: 'metadata', poster: 'img/' + show.id + '-' + show.kind + '.webp' });
     var asks = show.kind === 'eval' ? questions(show.id) : [];
@@ -48,14 +66,7 @@
       p.style.cssText = 'display:grid;place-items:center;margin:0;padding:2rem;text-align:center';
       screen.replaceChildren(p);
     });
-    list.replaceChildren.apply(list, asks.map(function (q) {
-      var b = make('button', { type: 'button' });
-      b.dataset.ask = questionId(q);
-      b.append(make('b', { textContent: questionId(q) }), make('span', { textContent: q.querySelector('.q__name').textContent }));
-      b.title = q.querySelector('.q__txt').textContent;
-      b.addEventListener('click', function () { video.currentTime = Number(q.dataset.t); video.play().catch(function () {}); });
-      return b;
-    }));
+    fillList(asks, function (q) { video.currentTime = Number(q.dataset.t); video.play().catch(function () {}); });
     if (asks.length) video.addEventListener('timeupdate', function () {
       if (!video.isConnected) return;
       var current = asks.filter(function (q) { return Number(q.dataset.t) <= video.currentTime + 0.3; }).pop();
@@ -85,7 +96,7 @@
     rate.hidden = !film;
     list.replaceChildren();
     if (film) showVideo(film, show, play);
-    else screen.replaceChildren(make('iframe', { src: a.href, title: show.id.toUpperCase() + ' ' + LABEL[show.kind], allow: 'fullscreen; autoplay' }));
+    else showPage(a.href, show);
     box.querySelector('.theater__body').classList.toggle('has-list', show.kind === 'eval');
     box.querySelector('[data-act="prev"]').disabled = !neighbor(-1);
     box.querySelector('[data-act="next"]').disabled = !neighbor(1);
