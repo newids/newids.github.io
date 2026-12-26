@@ -37,14 +37,14 @@ Deploy = push to `main`, then check https://newids.github.io/ after GitHub Pages
   Repo links are the GitHub icon `.gh` (`#i-github` symbol, with an `aria-label`), never a "저장소" text button; it sits last in
   its cell so the icons line up. The tech stack goes in `.stack` under the description, not among the links.
 - `watch/` — 미션 오디세이 (https://newids.github.io/watch/), the highlight on the landing page: 14 guide films, 14 demo players and
-  9 evaluation films of the Codyssey missions. Plain HTML/CSS/JS, no build: `index.html` holds every link, length and evaluation
-  question (160, each with `data-t`, its start second in `evaluation.mp4`), `watch.css` + `theater.css` the look, `hall.js` the curved
+  10 evaluation films of the Codyssey missions. Plain HTML/CSS/JS, no build: `index.html` holds every link, length and evaluation
+  question (178, each with `data-t`, its start second in `evaluation.mp4`), `watch.css` + `theater.css` the look, `hall.js` the curved
   wall, `theater.js` the in-page player (`#b5-1/eval/3-1` deep links), `find.js` filters (`?kind=eval`), search and previews.
   B1-1 publishes no mp4 (its Pages serves `main` as is), so its
   guide and evaluation have an empty `data-film` and open as a page in an iframe. Videos are never copied here, only linked; `watch/img/<mission>-<kind>.webp` (720×405) are stills. When a mission re-records its
   evaluation film, update `data-t` and the lengths; an item marked `data-pending` + `data-href` is not published yet, and
   `theater.js` turns it into a link once the mp4 answers, after which replace it with a plain `href`. The colour tokens in
-  `watch.css` are a copy of those in `index.html`; change both. Counts (14 · 14 · 9 · 160) repeat in `#highlight` on the landing
+  `watch.css` are a copy of those in `index.html`; change both. Counts (14 · 14 · 10 · 178) repeat in `#highlight` on the landing
   page, in `README.md` and in the page's own text and meta.
 - `theme.js` — the 라이트·다크·시스템 toggle in the top bar. Loaded blocking in `<head>` so
   the stored choice applies before first paint; it reads/writes `localStorage` inside try/catch.
