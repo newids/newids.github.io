@@ -63,7 +63,8 @@ body { overflow-x: clip; }
 .hub__face--new { transform: rotateY(180deg); background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .hub__flash { position: absolute; inset: -8%; border-radius: 40%; background: var(--accent); filter: blur(22px); opacity: 0; }
 
-/* ---------- word-relay-filmstrip: 첫 화면과 본문 사이 ---------- */
+/* ---------- word-relay-filmstrip: 하이라이트와 본문 사이 ---------- */
+.page--relay { margin-top: var(--space-m); }
 .relay {
   --card: clamp(7.5rem, 5.5rem + 7vw, 11rem); --gap: 1rem; --i: 2;
   position: relative; height: calc(var(--card) * 1.7); overflow: hidden;

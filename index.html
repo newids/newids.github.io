@@ -361,7 +361,24 @@ main { min-width: 0; display: flex; flex-direction: column; gap: var(--space-l);
   </div>
 </header>
 
-<div class="page" aria-hidden="true">
+<div class="page">
+  <section id="highlight" class="show" aria-labelledby="h-highlight">
+    <div class="show__wall" aria-hidden="true"><div class="show__in"><img style="--c:0" src="watch/img/b2-1-guide.webp" width="720" height="405" loading="lazy" alt=""><img style="--c:1" src="watch/img/b3-1-guide.webp" width="720" height="405" loading="lazy" alt=""><img style="--c:2" src="watch/img/b4-2-guide.webp" width="720" height="405" loading="lazy" alt=""><img style="--c:3" src="watch/img/b5-1-eval.webp" width="720" height="405" loading="lazy" alt=""><img style="--c:4" src="watch/img/b5-1-guide.webp" width="720" height="405" loading="lazy" alt=""><img style="--c:5" src="watch/img/b6-1-guide.webp" width="720" height="405" loading="lazy" alt=""><img style="--c:6" src="watch/img/b1-2-guide.webp" width="720" height="405" loading="lazy" alt=""><img style="--c:7" src="watch/img/b6-2-eval.webp" width="720" height="405" loading="lazy" alt=""><img style="--c:8" src="watch/img/b7-1-demo.webp" width="720" height="405" loading="lazy" alt=""></div></div>
+    <div class="show__txt">
+      <p class="show__tag">하이라이트</p>
+      <h2 id="h-highlight"><a href="watch/">미션 오디세이</a></h2>
+      <p class="show__lede">Codyssey 미션 14개의 영상과 재생기를 한곳에 모았습니다. 평가 질문 145개를 검색하면 해설 영상이 그 질문부터 재생됩니다.</p>
+      <ul class="show__kinds">
+        <li><a style="--h: 255" href="watch/?kind=guide#find"><b>14</b>가이드 영상</a></li>
+        <li><a style="--h: 195" href="watch/?kind=demo#find"><b>14</b>시연 재생기</a></li>
+        <li><a style="--h: 310" href="watch/?kind=eval#find"><b>8</b>평가 해설</a></li>
+      </ul>
+      <a class="callout__btn show__go" href="watch/">미션 오디세이 열기 <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </section>
+</div>
+
+<div class="page page--relay" aria-hidden="true">
   <div class="relay">
     <div class="relay__film"><div class="relay__strip">
       <div class="relay__card"><b>AICE Associate 딥러닝 실전 교본</b><span>8개 챕터 · 도해 46개</span></div>
@@ -385,21 +402,6 @@ main { min-width: 0; display: flex; flex-direction: column; gap: var(--space-l);
   </nav>
 
   <main id="index">
-    <section id="highlight" class="show" aria-labelledby="h-highlight">
-      <div class="show__wall" aria-hidden="true"><div class="show__in"><img style="--c:0" src="watch/img/b2-1-guide.webp" width="720" height="405" loading="lazy" alt=""><img style="--c:1" src="watch/img/b3-1-guide.webp" width="720" height="405" loading="lazy" alt=""><img style="--c:2" src="watch/img/b4-2-guide.webp" width="720" height="405" loading="lazy" alt=""><img style="--c:3" src="watch/img/b5-1-eval.webp" width="720" height="405" loading="lazy" alt=""><img style="--c:4" src="watch/img/b5-1-guide.webp" width="720" height="405" loading="lazy" alt=""><img style="--c:5" src="watch/img/b6-1-guide.webp" width="720" height="405" loading="lazy" alt=""><img style="--c:6" src="watch/img/b1-2-guide.webp" width="720" height="405" loading="lazy" alt=""><img style="--c:7" src="watch/img/b6-2-eval.webp" width="720" height="405" loading="lazy" alt=""><img style="--c:8" src="watch/img/b7-1-demo.webp" width="720" height="405" loading="lazy" alt=""></div></div>
-      <div class="show__txt">
-        <p class="show__tag">하이라이트</p>
-        <h2 id="h-highlight"><a href="watch/">미션 오디세이</a></h2>
-        <p class="show__lede">Codyssey 미션 14개의 영상과 재생기를 한곳에 모았습니다. 평가 질문 145개를 검색하면 해설 영상이 그 질문부터 재생됩니다.</p>
-        <ul class="show__kinds">
-          <li><a style="--h: 255" href="watch/?kind=guide#find"><b>14</b>가이드 영상</a></li>
-          <li><a style="--h: 195" href="watch/?kind=demo#find"><b>14</b>시연 재생기</a></li>
-          <li><a style="--h: 310" href="watch/?kind=eval#find"><b>8</b>평가 해설</a></li>
-        </ul>
-        <a class="callout__btn show__go" href="watch/">미션 오디세이 열기 <span aria-hidden="true">&rarr;</span></a>
-      </div>
-    </section>
-
     <section id="featured" aria-labelledby="h-featured">
       <div class="section-head">
         <div class="section-head__row"><h2 id="h-featured">최근 작업</h2><span class="count">2건</span></div>
