@@ -31,9 +31,10 @@ Deploy = push to `main`, then check https://newids.github.io/ after GitHub Pages
   hide content in CSS and rely on the script to reveal it. The `.hub` map (55, 31 and four category counts) and the
   `.relay` strip repeat numbers from the page, so update them together with the counts above.
   `.entries` rows are full-width table rows: animate the cells in place, never fly, tilt or bounce whole rows.
-  Player and video links carry `.play` (▶ mark). The mission repos keep no mp4 in git: their Actions record the
-  narrated video and publish it to Pages, so link to the `newids.github.io/<repo>/…mp4` URL given in each repo's README
-  (now `video/walkthrough.mp4` nearly everywhere; B1-1 publishes only a player page). Those paths have moved before, so re-check them.
+  Every mission row (and the B2-2 card in 최근 작업) carries the same `.tag.kind` links in this order: 가이드 영상 (`.play` ▶, hue 255),
+  시연 재생기 (⏯️, 195), 평가 항목 해설 (🧐, 310), then other links as plain `.tag.src`, then the GitHub icon. They point to the same pages
+  as `watch/index.html` (not to the mp4), so change both together. B7-1 has no evaluation film: its 🧐 link is 평가 답변서, a document.
+  E1-1, E1-2, E1-3 and E2-1 have none of the three. The mission repos keep no mp4 in git: their Actions record the films and publish them to Pages.
   Repo links are the GitHub icon `.gh` (`#i-github` symbol, with an `aria-label`), never a "저장소" text button; it sits last in
   its cell so the icons line up. The tech stack goes in `.stack` under the description, not among the links.
 - `watch/` — 미션 오디세이 (https://newids.github.io/watch/), the highlight on the landing page: 14 guide films, 14 demo players and
